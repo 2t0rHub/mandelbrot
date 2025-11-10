@@ -72,6 +72,7 @@ void Engine::generateMandelbrot() {
   /* Generates the mandelbrot fractal in a
    * specific region of the complex plane */
 
+#pragma omp parallel for
   for (int px = 0; px < m_dimension; px++) {
     for (int py = 0; py < m_dimension; py++) {
       double cx = m_minX + px * (m_maxX - m_minX) / m_dimension;
