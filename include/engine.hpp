@@ -1,6 +1,7 @@
 #pragma once
 
 #include <SFML/Graphics.hpp>
+#include <SFML/Window/Event.hpp>
 #include <complex>
 
 class Engine {
@@ -9,14 +10,18 @@ public:
   void run();
 
 private:
-  void processEvents();
+  // Main functionalities
   void update();
   void render();
+  void processEvents();
+  void processZoom(sf::Event const &event);
 
+  // Helpers
   void generateMandelbrot();
   int mandelbrot(std::complex<double> c);
   sf::Color getColor(int iter);
 
+  // Attributes
   sf::RenderWindow m_window;
   sf::Image m_image;
   sf::Texture m_texture;
@@ -27,5 +32,5 @@ private:
 
   double m_minX, m_maxX, m_minY, m_maxY;
 
-  bool m_needRedraw = true; // Empezamos necesitando dibujar
+  bool m_needRedraw = true;
 };
