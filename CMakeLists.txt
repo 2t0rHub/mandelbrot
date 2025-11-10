@@ -11,11 +11,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # 1. Buscar la biblioteca SFML y sus componentes necesarios
 find_package(SFML 2.5 COMPONENTS graphics window system REQUIRED)
 
-# Buscar todos los archivos fuente en src/
-file(GLOB SOURCES "src/*.cpp")
-
 # Crear el ejecutable
-add_executable(mandelbrot ${SOURCES})
+add_executable(mandelbrot 
+src/main.cpp
+src/engine.cpp)
 
 # 2. Enlazar nuestro ejecutable con las bibliotecas de SFML
 target_link_libraries(mandelbrot PRIVATE sfml-graphics sfml-window sfml-system)
